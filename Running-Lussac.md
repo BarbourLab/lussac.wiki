@@ -163,7 +163,7 @@ Here is a list of all possible parameters for categorizing:
 	 - The range over which to compute the sum (in ms): `"range": [min, max]`.
 	 - The maximum of the sum (inclusive): `"max": max` (optional argument)
 	 - The minimum of the sum (inclusive): `"min": min` (optional argument)
- - `duplicate`: Whether the cluster is allowed to be in multiple categories? For exemple `"duplicate": {"CS": false}` means that even though the cluster satisfies all of the other criteria, if it is already categorized in the "CS" category then it cannot be in this category. (TODO: change name, duplicate is dumb)
+ - `duplicate`: Whether the cluster is allowed to be in multiple categories? For exemple `"duplicate": {"CS": false}` means that even though the cluster satisfies all of the other criteria, if it is already categorized in the "CS" category then it cannot be in this category. (TODO: change name of "duplicate")
 
 ### The `units_recategorization` module
 This works in the same way as the previous module `units_categorization`, except that it doesn't go through all of the clusters. If you recategorize "CS", then it will only check the clusters that were previously labelled as "CS" to check if they pass the new rules.
@@ -238,7 +238,7 @@ Here is a list of all possible parameters for centering the waveforms:
  - `ref_samples`: How many samples should be chosen randomly to construct the reference waveform. The value is a positive integer.
  - `ref_max_shift`: When making the reference, if a waveform was shifted by more time points than this value, it is not considered when taking the median of all waveforms. The value is a positive integer.
  - `n_process`: The number of process used on the CPU (to accelerate the computation). Will depend on your computer's capacities. Leave at one for single-threading.
- - TODO: Remove some parameters in `center_waveform.py`. Also add parameters `"waveforms"`.
+ - TODO: Add parameters `"waveforms"`.
 
 ### The `center_cluster` module
 This module will find the highest peak and center the cluster's mean waveform to it (i.e. place the peak at t=0). On top of having nice means centered at 0, this module is useful for other modules when comparing clusters.
