@@ -104,9 +104,7 @@ For example if I want to run 3 analysis of MountainSort 3 and two analysis of Ki
 ## The `phy_folders` section
 
 If the spike sorting had been performed previously, this section should contain a list of all the folders containing the output files.
-You can either leave this list empty and run the spike sorting algorithms through Lussac, or leave the previous section empty and feed Lussac with the outputs, or use both of them. XX Ajouter dans post_processing que les entrées viennent des 2.
-
-XX what happens if output_folder is different to phy_folders?
+You can either leave this list empty and run the spike sorting algorithms through Lussac, or leave the previous section empty and feed Lussac with the outputs, or use both of them.
 
 The format of this section is as follows:
 ```json
