@@ -119,7 +119,7 @@ The format of this section is as follows:
 
 This is the core of Lussac, which determines how the post-processing and/or merging of multiple outputs is performed. This will run on all analyses contained in the `phy_folders` list (if you ran the spike sorters with Lussac, then their output is automatically appended to this list). There are 3 keys:
 
- - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); will be deleted at the end. We recommend setting the tmp folder to a fast ssd, otherwise Lussac can be very slow. TODO folder or contents deleted.
+ - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); the folder is created if it does not exist, and is deleted at the end. We recommend setting the tmp folder to a fast ssd (ideally an NVMe), otherwise Lussac can be very slow.
  - `logs_folder`: Path to the folder used for plots and logs files; used mainly for debugging.
  - `pipeline`: This specifies the post-processing steps that Lussac should perform and takes the form of a sequence containing multiple modules (the keys), each with a specific set of parameters (the values).
 
@@ -354,6 +354,9 @@ Here is an example of what it might look like:
 ```json
 "export_sortings": {
 	"path": "$PARAMS_FOLDER/lussac/intermediate_outputs",
+	"export_params": {
+
+	},
 	"refractory_period": {
 		"CS": [1.0, 30.0],
 		"SS": [0.4, 2.0],
@@ -378,8 +381,9 @@ Here is a list of all possible parameters of merging sortings:
  - TODO: Make more parameters.
 
 ### The `export` module
-This module performs the final export, after having merged all of the sortings into one. There are 2 keys:
+This module performs the final export, after having merged all of the sortings into one. There are 3 keys:
  - `path`: The path to the folder where the final output will be exported. TODO: check if it creates the folder and parent folder if they do not exist.
+ - `export_params`: A dict containing the parameters for the [SpikeInterface export_to_phy](https://github.com/SpikeInterface/spiketoolkit/blob/master/spiketoolkit/postprocessing/postprocessing_tools.py#L1243) function. For a faster export, we recommend setting `compute_pc_features` and `compute_amplitudes` to `False` (but due to a bug in the *Legacy* version, this will render a worse mean in the export).
  - `refractory_period`: A dict containing the refractory period of all the categories (to export the estimated contamination). If a cluster is not in any category, it will be exported with category `"MS"` which stands for Miscellaneous Spike.
  - TODO: add parameter `"fast"` to have a fast export with a noisy mean, or slow export (espacially on hdd) with everything.
 
@@ -387,6 +391,9 @@ Here is an example configuration:
 ```json
 "export": {
 	"path": "$PARAMS_FOLDER/lussac/final_output",
+	"export_params": {
+
+	},
 	"refractory_period": {
 		"CS": [1.0, 30.0],
 		"SS": [0.4, 2.0],
