@@ -21,4 +21,6 @@ We would love some feedback on the beta version to try to make the improved vers
 
 ## Results
 
-WIP.
+We tested our algorithm using a **synthetic** data set simulating cortical pyramidal cells and interneurons activity (Jun et al. 2017) available through [SpikeForest](https://spikeforest.flatironinstitute.org/). Since all spike times of all neurons are known, we could easily compare our algorithm to standard runs of a single spike-sorting algorithm in terms of recovery and contaminating events.
+
+TODO: insert figure.
