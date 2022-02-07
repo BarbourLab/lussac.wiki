@@ -9,7 +9,7 @@ For more information, check out our preprint: link to come.
 
 When we started development of Lussac, our goal was to improve cerebellar complex-spikes detection (which is a rather big problem with extracellular recordings of the cerebellar cortex).
 
-This resulted in a principled method for automating the post-processing and for combining multiplie analyses from different packages and using different parameters, a finding that was not of benefits only to the cerebellum.
+This resulted in a principled method for automating the post-processinhttps://journals.plos.org/plosone/article?id=10.1371/journal.pone.0201630g and for combining multiplie analyses from different packages and using different parameters, a finding that was not of benefits only to the cerebellum.
 
 
 ## Beta version
@@ -21,6 +21,6 @@ We would love some feedback on the beta version to try to make the improved vers
 
 ## Results
 
-We tested our algorithm using a **synthetic** data set simulating cortical pyramidal cells and interneurons activity ([Jun et al. 2017](https://www.biorxiv.org/content/10.1101/101030v2)) available through [SpikeForest](https://spikeforest.flatironinstitute.org/). Since all spike times of all neurons are known, we could easily compare our algorithm to standard runs of a single spike-sorting algorithm in terms of recovery and contaminating events.
+We tested our algorithm using a **synthetic** data set simulating cortical pyramidal cells and interneurons activity ([Gratiy et al. 2018](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0201630)) available through [SpikeForest](https://spikeforest.flatironinstitute.org/). Since all spike times of all neurons are known, we could easily compare our algorithm to standard runs of a single spike-sorting algorithm in terms of recovery and contaminating events.
 
 TODO: insert figure.
