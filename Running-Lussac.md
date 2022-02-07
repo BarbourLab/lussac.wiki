@@ -119,7 +119,7 @@ The format of this section is as follows:
 
 This is the core of Lussac, which determines how the post-processing and/or merging of multiple outputs is performed. This will run on all analyses contained in the `phy_folders` list (if you ran the spike sorters with Lussac, then their output is automatically appended to this list). There are 3 keys:
 
- - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); will be deleted at the end. TODO folder or contents deleted.
+ - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); will be deleted at the end. We recommend setting the tmp folder to a fast ssd, otherwise Lussac can be very slow. TODO folder or contents deleted.
  - `logs_folder`: Path to the folder used for plots and logs files; used mainly for debugging.
  - `pipeline`: This specifies the post-processing steps that Lussac should perform and takes the form of a sequence containing multiple modules (the keys), each with a specific set of parameters (the values).
 
@@ -212,7 +212,7 @@ Here is a list of all possible parameters for removing clusters:
 	 - The information for waveform filtering: `"filter": [order, min_f, max_f]` (optional argument)
 	 - The minimal amplitude allowed (in µV, inclusive): `"min": min` (optional argument)
 	 - The maximal amplitude allowed (in µV, inclusive): `"max": max` (optional argument)
- - TODO: add and test argument for plot (and explain it)
+ - TODO: add parameter to enable/disable plotting
 
 ### The `center_waveform` module
 This module aligns waveforms within the clusters (this can be necessary because spikes can be detected with some jitter, which can really harm the mean waveform). It has only tested for the cerebellar Purkinje cell complex spikes. Using this module on non-complex spikes will probably take a lot of time for very little gain. Outside of this tested scenario, use at your own risk! (We would actually love some feedback).
@@ -237,8 +237,8 @@ Here is a list of all possible parameters for centering the waveforms:
  - `ref_window`: The duration of the reference waveform (in ms). The value is a list of size 2 `ref_window: [ms_before, ms_after]`.
  - `ref_samples`: How many samples should be chosen randomly to construct the reference waveform. The value is a positive integer.
  - `ref_max_shift`: When making the reference, if a waveform was shifted by more time points than this value, it is not considered when taking the median of all waveforms. The value is a positive integer.
+ - `waveforms`: Information about how to extract the waveforms. The value is a dict with the same parameters as [SpikeInterface `get_unit_waveforms()`] (`ms_before`, `ms_after` and `max_spikes_per_unit` are set automatically).
  - `n_process`: The number of process used on the CPU (to accelerate the computation). Will depend on your computer's capacities. Leave at one for single-threading.
- - TODO: Add parameters `"waveforms"`.
 
 ### The `center_cluster` module
 This module will find the highest peak and center the cluster's mean waveform to it (i.e. place the peak at t=0). On top of having nice means centered at 0, this module is useful for other modules when comparing clusters.
@@ -335,11 +335,11 @@ Here is a list of all possible parameters of merging clusters:
 		 - `type`: How is the window determined? Is it a fixed window (`"fix"`) or is it to be determined by Lussac (`"adaptative"`).
 		 - `limit`: The fixed window value (in ms) or the maximum limit for an adaptive window. The value is a positive number.
 		 - `filter`: How the correlogram is filtered to determined the window (in the adaptive window only). The value is a list of size 2 `"filter": [order, max_f]`.
-		 - `threshold_mean`: The adaptive window takes the first minimum of the second derivative that is above threshold_mean * mean of the correlogram. TODO: Doesn't seem very clear...
+		 - `threshold_mean`: The adaptive window takes the first minimum of the second derivative that is above threshold_mean * mean of the correlogram.
  - `waveform_validation`: A dict containing all the parameters for comparing the waveforms:
 	 - `filter`: Filter for the mean waveforms. The value is a list of size 3 `"filter": [order, min_f, max_f]`.
 	 - `n_process`: The number of CPU processes used for filtering the waveforms. The value is a non-null positive integer.
-	 - TODO: Change parameters to be `"waveforms"` (uniformity).
+	 - `waveforms`: Information about how to extract the waveforms. The value is a dict with the same parameters as [SpikeInterface `get_unit_waveforms()`]
 	 - `similarity`: The minimum similarity to consider the mean waveforms to be similar. The value is a number between 0 and 1.
  - `score_validation`: A dict containing all the parameters for checking the increase in score:
 	 - `good_noise_ratio`: Corresponds to $k$ in the score formula. The value is a positive number greater than 1.
@@ -354,7 +354,6 @@ Here is an example of what it might look like:
 ```json
 "export_sortings": {
 	"path": "$PARAMS_FOLDER/lussac/intermediate_outputs",
-	"prb": "$PARAMS_FOLDER/arch.prb",
 	"refractory_period": {
 		"CS": [1.0, 30.0],
 		"SS": [0.4, 2.0],
@@ -379,16 +378,14 @@ Here is a list of all possible parameters of merging sortings:
  - TODO: Make more parameters.
 
 ### The `export` module
-This module performs the final export, after having merged all of the sortings into one. There are 3 keys:
+This module performs the final export, after having merged all of the sortings into one. There are 2 keys:
  - `path`: The path to the folder where the final output will be exported. TODO: check if it creates the folder and parent folder if they do not exist.
- - `prb`: The path to the prb file (to export with the right probe geometry).
  - `refractory_period`: A dict containing the refractory period of all the categories (to export the estimated contamination). If a cluster is not in any category, it will be exported with category `"MS"` which stands for Miscellaneous Spike.
 
 Here is an example configuration:
 ```json
 "export": {
 	"path": "$PARAMS_FOLDER/lussac/final_output",
-	"prb": "$PARAMS_FOLDER/arch.prb",
 	"refractory_period": {
 		"CS": [1.0, 30.0],
 		"SS": [0.4, 2.0],
