@@ -1,4 +1,4 @@
-Lussac will work with any spike-sorting algorithm that can provide a PHY output or can be run via [SpikeInterface](https://github.com/SpikeInterface/spikeinterface). Of course, any spike-sorting algorithms used need to be installed.
+Lussac will work with any spike-sorting algorithm that can provide a PHY output or can be run via [SpikeInterface](https://github.com/SpikeInterface/spikeinterface). Of course, any spike-sorting algorithms used need to be installed (you can refer to the [SpikeInterface documentation](https://spikeinterface.readthedocs.io/en/stable/install_sorters.html) for information on how to install the spike-sorting algorithms).
 
 
 ## Step 1: Setting up
