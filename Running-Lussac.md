@@ -119,7 +119,7 @@ The format of this section is as follows:
 
 This is the core of Lussac, which determines how the post-processing and/or merging of multiple outputs is performed. This will run on all analyses contained in the `phy_folders` list (if you ran the spike sorters with Lussac, then their output is automatically appended to this list). There are 3 keys:
 
- - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); will be deleted at the end. XX folder or contents deleted.
+ - `tmp_folder`: Path to the folder used for temporary files (e.g. waveform extraction); will be deleted at the end. TODO folder or contents deleted.
  - `logs_folder`: Path to the folder used for plots and logs files; used mainly for debugging.
  - `pipeline`: This specifies the post-processing steps that Lussac should perform and takes the form of a sequence containing multiple modules (the keys), each with a specific set of parameters (the values).
 
@@ -264,7 +264,8 @@ Here is a list of all possible parameters for centering the clusters:
  - TODO: Add more parameters (e.g. highest peak, first one etc...).
 
 ### The `remove_duplicates` module
-This module will remove any duplicated spike in the clusters, which can arise from some spike-sorting algorithms, or within Lussac (e.g. when merging clusters). XX when merging analyses? Ajouter que c'est nécessaire intra, mais en inter c'est automatique.
+This module will remove any duplicated spike in the clusters, which can arise from some spike-sorting algorithms, or within Lussac (e.g. when merging clusters). We highly recommend using this module after the `merge_clusters` module as it does not necessarily delete duplicated spikes that may arise from merging. However, the `merge_sortings` module does it by default (as it is more critical).
+
 When a duplicate (2 spikes less than $x$ ms apart) is found, the least similar spike to the mean waveform is removed.
 Here is an example of what it can look like for standard spikes:
 ```json
@@ -334,7 +335,7 @@ Here is a list of all possible parameters of merging clusters:
 		 - `type`: How is the window determined? Is it a fixed window (`"fix"`) or is it to be determined by Lussac (`"adaptative"`).
 		 - `limit`: The fixed window value (in ms) or the maximum limit for an adaptive window. The value is a positive number.
 		 - `filter`: How the correlogram is filtered to determined the window (in the adaptive window only). The value is a list of size 2 `"filter": [order, max_f]`.
-		 - `threshold_mean`: The adaptive window takes the first minimum of the second derivative that is above threshold_mean * mean of the correlogram. TODO: Doesn't seem very clear... XX Good luck-
+		 - `threshold_mean`: The adaptive window takes the first minimum of the second derivative that is above threshold_mean * mean of the correlogram. TODO: Doesn't seem very clear...
  - `waveform_validation`: A dict containing all the parameters for comparing the waveforms:
 	 - `filter`: Filter for the mean waveforms. The value is a list of size 3 `"filter": [order, min_f, max_f]`.
 	 - `n_process`: The number of CPU processes used for filtering the waveforms. The value is a non-null positive integer.
