@@ -7,20 +7,20 @@ For more information, check out our preprint: link to come.
 
 ## Lussac: origins
 
-When we started development of Lussac, our goal was to improve processing of cerebellar **complex-spike**, which are a challenging problem with extracellular recordings of the cerebellar cortex.
+When we started development of Lussac, our goal was to improve processing of cerebellar **complex spikes**, which are a challenging problem with extracellular recordings of the cerebellar cortex.
 
-This resulted in a principled method for automating the post-processing and for combining multiple analyses from different packages and using different parameters, a finding that was not of benefits only to the cerebellum.
+This resulted in a principled method for automating post-processing and for combining multiple analyses from different packages and/or using different parameters. The methods developed proved beneficial to spike sorting generally, not just for cerebellar recordings.
 
 
 ## Beta version
 
-Lussac is still in **Beta** version. We are working on an improved version (using the newest version of SpikeInterface, ProbeInterface, more intuitive use, improved modules, and more...).
+Lussac is still in a **Beta** version. We are working on an improved version (using the newest versions of SpikeInterface, ProbeInterface and more intuitive use, improved modules...).
 
-We would love some feedback on the beta version to try to make the improved version useful for everyone.
+We would be delighted if you test the software and welcome feedback/requests for help. We aim to make the software as easy to use as possible
 
 
 ## Results
 
-We tested our algorithm using a **synthetic** data set simulating cortical pyramidal cells and interneurons activity ([Jun et al. 2017](https://www.biorxiv.org/content/10.1101/101030v2), [Gratiy et al. 2018](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0201630)) available through [SpikeForest](https://spikeforest.flatironinstitute.org/). Since all spike times of all neurons are known, we could easily compare our algorithm to standard runs of a single spike-sorting algorithm in terms of recovery and contaminating events.
+We tested our algorithm using a **synthetic** data set simulating cortical pyramidal cell and interneurone activity ([Jun et al. 2017](https://www.biorxiv.org/content/10.1101/101030v2)) available through [SpikeForest](https://spikeforest.flatironinstitute.org/). Since all spike times of all neurones are known, we could easily compare our algorithm to standard runs of a single spike-sorting algorithms in terms of recovery and contaminating events.
 
 TODO: insert figure.
