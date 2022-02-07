@@ -163,7 +163,7 @@ Here is a list of all possible parameters for categorizing:
 	 - The range over which to compute the sum (in ms): `"range": [min, max]`.
 	 - The maximum of the sum (inclusive): `"max": max` (optional argument)
 	 - The minimum of the sum (inclusive): `"min": min` (optional argument)
- - `duplicate`: Whether the cluster is allowed to be in multiple categories? For exemple `"duplicate": {"CS": false}` means that even though the cluster satisfies all of the other criteria, if it is already categorized in the "CS" category then it cannot be in this category. (TODO: change name of "duplicate")
+ - `duplicate`: Whether the cluster is allowed to be in multiple categories? For exemple `"duplicate": {"CS": false}` means that even though the cluster satisfies all of the other criteria, if it is already categorized in the "CS" category then it cannot be in this category.
 
 ### The `units_recategorization` module
 This works in the same way as the previous module `units_categorization`, except that it doesn't go through all of the clusters. If you recategorize "CS", then it will only check the clusters that were previously labelled as "CS" to check if they pass the new rules.
