@@ -381,6 +381,7 @@ Here is a list of all possible parameters of merging sortings:
 This module performs the final export, after having merged all of the sortings into one. There are 2 keys:
  - `path`: The path to the folder where the final output will be exported. TODO: check if it creates the folder and parent folder if they do not exist.
  - `refractory_period`: A dict containing the refractory period of all the categories (to export the estimated contamination). If a cluster is not in any category, it will be exported with category `"MS"` which stands for Miscellaneous Spike.
+ - TODO: add parameter `"fast"` to have a fast export with a noisy mean, or slow export (espacially on hdd) with everything.
 
 Here is an example configuration:
 ```json
