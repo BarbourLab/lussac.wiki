@@ -196,7 +196,7 @@ For example, the following code will remove all clusters labelled "CS" if their 
 	}
 }
 ```
-Note that the keyword `"rest"` here was used instead of a category name to say that we want to do this on all cluster not in any category. The keyword `"all"` would be used to do it on all clusters, regardless of their category. [TODO: Should be explained elsewhere?]
+Note that the keyword `"rest"` here was used instead of a category name to say that we want to do this on all cluster not in any category. The keyword `"all"` would be used to do it on all clusters, regardless of their category (see Miscellaneous at the end).
 
 Here is a list of all possible parameters for removing clusters:
 - `all`: Will delete all of the given clusters. You can give any value `"all": {}`.
