@@ -16,7 +16,9 @@ This resulted in a principled method for automating post-processing and for comb
 
 Lussac is still in a **Beta** version. We are working on an improved version (using the newest versions of SpikeInterface, ProbeInterface and more intuitive use, improved modules...).
 
-We would be delighted if you test the software and welcome feedback/requests for help. We aim to make the software as easy to use as possible
+For now, most tests have been done on Ubuntu 20.04 LTS on cerebellar datasets (and synthetic datasets) with 64 channels or less. Lussac theoretically works with datasets containing more channels (e.g. Neuropixels), but some optimisations might be required (you can contact us or create an issue if you have some problems).
+
+We would be delighted if you test the software and welcome feedback/requests for help. We aim to make the software as easy to use as possible.
 
 
 ## Results
